@@ -58,9 +58,9 @@ type PendingMember = {
 };
 
 export default function Members() {
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedRole, setSelectedRole] = useState<"all" | "leadership" | "member">("all");
-  const [selectedYear, setSelectedYear] = useState<string>("all");
+  const [searchQuery] = useState<string>("");
+  const [selectedRole] = useState<"all" | "leadership" | "member">("all");
+  const [selectedYear] = useState<string>("all");
 
   const activeMembers: ActiveMember[] = [
     {
@@ -409,7 +409,7 @@ export default function Members() {
                       <div className="mb-4">
                         <h4 className="text-sm font-medium text-gray-900 mb-2">Motivation</h4>
                         <p className="text-sm text-gray-700 italic bg-purple-50 p-3 rounded-lg">
-                          "{applicant.motivation}"
+                          {applicant.motivation}
                         </p>
                       </div>
 

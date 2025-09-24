@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   Users,
   Settings,
-  Sparkles,
   Award,
   Star,
   Globe,

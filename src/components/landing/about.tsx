@@ -53,12 +53,12 @@ export default function About() {
               <p className="text-lg text-slate-800 leading-relaxed italic mb-6 font-serif">
                 College should be about more than grades. It should be about finding your people,
                 discovering your passions, and building relationships that truly shape your future.
-                That's the journey Aurvia is here to create.
+                Thats the journey Aurvia is here to create.
               </p>
 
               <div className="pt-6 border-t border-orange-200/60">
                 <div className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-orange-700 to-amber-700 text-sm">
-                  From the Founder's Desk
+                  From the Founders Desk
                 </div>
                 <div className="text-slate-600 text-xs mt-1">
                   A note from the creator of Aurvia

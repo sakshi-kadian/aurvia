@@ -86,39 +86,45 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
       // Success - redirect
       onClose();
       router.push(role === "student" ? "/student" : "/club");
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Something went wrong");
+      }
     } finally {
       setLoading(false);
     }
   };
 
-  const theme = role === "student"
-    ? {
-        overlay: "bg-blue-200/30",
-        badge: "bg-blue-100 text-blue-800 border-blue-200",
-        bg: "bg-gradient-to-br from-blue-50 to-indigo-50",
-        heading: "text-blue-800",
-        subtext: "text-blue-700/70",
-        input:
-          "from-blue-100/50 to-blue-200/50 border-blue-200 placeholder:text-blue-500/60 text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-200",
-        icon: "text-blue-600 hover:text-blue-800 cursor-pointer",
-        button: "bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 cursor-pointer",
-        badgeCursor: "cursor-pointer hover:scale-105 transition-transform"
-      }
-    : {
-        overlay: "bg-purple-200/30",
-        badge: "bg-purple-100 text-purple-800 border-purple-200",
-        bg: "bg-gradient-to-br from-purple-50 to-indigo-50",
-        heading: "text-purple-800",
-        subtext: "text-purple-700/70",
-        input:
-          "from-purple-100/50 to-purple-200/50 border-purple-200 placeholder:text-purple-500/60 text-purple-900 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all duration-200",
-        icon: "text-purple-600 hover:text-purple-800 cursor-pointer",
-        button:
-          "bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 cursor-pointer",
-        badgeCursor: "cursor-pointer hover:scale-105 transition-transform"
-      };
+  const theme =
+    role === "student"
+      ? {
+          overlay: "bg-blue-200/30",
+          badge: "bg-blue-100 text-blue-800 border-blue-200",
+          bg: "bg-gradient-to-br from-blue-50 to-indigo-50",
+          heading: "text-blue-800",
+          subtext: "text-blue-700/70",
+          input:
+            "from-blue-100/50 to-blue-200/50 border-blue-200 placeholder:text-blue-500/60 text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-200",
+          icon: "text-blue-600 hover:text-blue-800 cursor-pointer",
+          button:
+            "bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 cursor-pointer",
+          badgeCursor: "cursor-pointer hover:scale-105 transition-transform",
+        }
+      : {
+          overlay: "bg-purple-200/30",
+          badge: "bg-purple-100 text-purple-800 border-purple-200",
+          bg: "bg-gradient-to-br from-purple-50 to-indigo-50",
+          heading: "text-purple-800",
+          subtext: "text-purple-700/70",
+          input:
+            "from-purple-100/50 to-purple-200/50 border-purple-200 placeholder:text-purple-500/60 text-purple-900 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all duration-200",
+          icon: "text-purple-600 hover:text-purple-800 cursor-pointer",
+          button:
+            "bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 cursor-pointer",
+          badgeCursor: "cursor-pointer hover:scale-105 transition-transform",
+        };
 
   return (
     <div

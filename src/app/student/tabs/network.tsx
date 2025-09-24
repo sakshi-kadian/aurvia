@@ -26,7 +26,6 @@ import {
 } from "lucide-react";
 
 export default function Network() {
-  const [activeFilter, setActiveFilter] = useState("all");
 
   const connections = [
     {

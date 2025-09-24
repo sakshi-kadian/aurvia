@@ -15,14 +15,12 @@ import {
   BookOpen,
   Target,
   Zap,
-  Bolt,
   Rocket,
   User,
 } from "lucide-react";
 
 export default function DashboardTab() {
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [activeTab, setActiveTab] = useState("dashboard");
 
   useEffect(() => {
     const interval = setInterval(() => setCurrentTime(new Date()), 60000);
@@ -384,4 +382,3 @@ export default function DashboardTab() {
     </div>
   );
 }
-
