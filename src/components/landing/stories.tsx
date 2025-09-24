@@ -125,7 +125,7 @@ export default function Stories() {
                   {/* Quote */}
                   <div className="flex-1 mb-6">
                     <blockquote className="text-amber-700 text-sm leading-relaxed italic">
-                      "{testimonial.quote}"
+                      {testimonial.quote}
                     </blockquote>
                   </div>
 

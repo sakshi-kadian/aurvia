@@ -142,3 +142,4 @@ input[type="password"].no-browser-eye::-webkit-password-toggle-button {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;             /* Chrome, Safari, Opera */
 }
+

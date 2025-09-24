@@ -64,39 +64,22 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
         }
       } else {
         // SIGNUP
-        // First check if this email already exists
-        const { data: signInCheck } = await supabase.auth.signInWithPassword({
+        const { data: signUpData, error: signupError } = await supabase.auth.signUp({
           email,
           password,
+          options: { data: { name: formData.name, role } },
         });
 
-        if (signInCheck?.user) {
-          // User already exists - insert new role profile
-          const { error: profileInsertError } = await supabase
-            .from("profiles")
-            .insert([{ user_id: signInCheck.user.id, name: formData.name, role }]);
+        if (signupError) throw signupError;
+        if (!signUpData.user) throw new Error("Signup failed");
 
-          if (profileInsertError && !profileInsertError.message.includes("duplicate")) {
-            throw profileInsertError;
-          }
-        } else {
-          const { data: signUpData, error: signupError } = await supabase.auth.signUp({
-            email,
-            password,
-            options: { data: { name: formData.name, role } },
-          });
+        // Insert profile row manually in case trigger missed
+        const { error: profileInsertError } = await supabase
+          .from("profiles")
+          .insert([{ user_id: signUpData.user.id, name: formData.name, role }]);
 
-          if (signupError) throw signupError;
-          if (!signUpData.user) throw new Error("Signup failed");
-
-          // Insert profile row manually in case trigger missed
-          const { error: profileInsertError } = await supabase
-            .from("profiles")
-            .insert([{ user_id: signUpData.user.id, name: formData.name, role }]);
-
-          if (profileInsertError && !profileInsertError.message.includes("duplicate")) {
-            throw profileInsertError;
-          }
+        if (profileInsertError && !profileInsertError.message.includes("duplicate")) {
+          throw profileInsertError;
         }
       }
 
@@ -110,7 +93,6 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
     }
   };
 
-  // Role-based theming
   const theme = role === "student"
     ? {
         overlay: "bg-blue-200/30",
@@ -120,8 +102,9 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
         subtext: "text-blue-700/70",
         input:
           "from-blue-100/50 to-blue-200/50 border-blue-200 placeholder:text-blue-500/60 text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-200",
-        icon: "text-blue-600 hover:text-blue-800",
-        button: "bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600",
+        icon: "text-blue-600 hover:text-blue-800 cursor-pointer",
+        button: "bg-gradient-to-r from-blue-400 to-blue-500 hover:from-blue-500 hover:to-blue-600 cursor-pointer",
+        badgeCursor: "cursor-pointer hover:scale-105 transition-transform"
       }
     : {
         overlay: "bg-purple-200/30",
@@ -131,9 +114,10 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
         subtext: "text-purple-700/70",
         input:
           "from-purple-100/50 to-purple-200/50 border-purple-200 placeholder:text-purple-500/60 text-purple-900 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-purple-400 transition-all duration-200",
-        icon: "text-purple-600 hover:text-purple-800",
+        icon: "text-purple-600 hover:text-purple-800 cursor-pointer",
         button:
-          "bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600",
+          "bg-gradient-to-r from-purple-400 to-purple-500 hover:from-purple-500 hover:to-purple-600 cursor-pointer",
+        badgeCursor: "cursor-pointer hover:scale-105 transition-transform"
       };
 
   return (
@@ -141,6 +125,7 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
       className={`fixed inset-0 ${theme.overlay} backdrop-blur-sm z-50 flex items-center justify-center p-4`}
     >
       <div className={`${theme.bg} rounded-3xl shadow-2xl w-full max-w-md p-8 relative`}>
+        {/* Close Button */}
         <button
           onClick={onClose}
           className={`absolute top-6 right-6 ${theme.icon}`}
@@ -149,12 +134,14 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
           <X className="h-6 w-6" />
         </button>
 
-        <div className="absolute top-6 left-6">
+        {/* Role Badge */}
+        <div className={`absolute top-6 left-6 ${theme.badgeCursor}`}>
           <Badge className={`${theme.badge} px-3 py-1.5 text-xs rounded-full shadow-sm`}>
             {role === "student" ? "Student" : "Club Admin"}
           </Badge>
         </div>
 
+        {/* Heading */}
         <div className="text-center mb-8 mt-6">
           <h1 className={`text-3xl font-bold ${theme.heading}`}>
             {isLogin ? "Welcome Back" : "Join Aurvia"}
@@ -166,8 +153,10 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
           </p>
         </div>
 
+        {/* Error */}
         {error && <p className="text-red-600 text-sm text-center mb-3">{error}</p>}
 
+        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
           {!isLogin && (
             <div className="space-y-2">
@@ -182,7 +171,7 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
                   placeholder="Your name"
                   value={formData.name}
                   onChange={(e) => handleInputChange("name", e.target.value)}
-                  className={`pl-11 pr-3 py-4.5 bg-gradient-to-r ${theme.input} rounded-2xl`}
+                  className={`pl-11 pr-3 py-4 bg-gradient-to-r ${theme.input} rounded-2xl`}
                   required
                 />
               </div>
@@ -201,7 +190,7 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
                 placeholder="your@email.com"
                 value={formData.email}
                 onChange={(e) => handleInputChange("email", e.target.value)}
-                className={`pl-11 pr-3 py-4.5 bg-gradient-to-r ${theme.input} rounded-2xl`}
+                className={`pl-11 pr-3 py-4 bg-gradient-to-r ${theme.input} rounded-2xl`}
                 required
               />
             </div>
@@ -219,13 +208,13 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
                 placeholder="••••••••"
                 value={formData.password}
                 onChange={(e) => handleInputChange("password", e.target.value)}
-                className={`pl-11 pr-11 py-4.5 bg-gradient-to-r ${theme.input} rounded-2xl`}
+                className={`pl-11 pr-11 py-4 bg-gradient-to-r ${theme.input} rounded-2xl`}
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2"
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
                 aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
@@ -236,7 +225,7 @@ export function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
           <Button
             type="submit"
             disabled={loading}
-            className={`w-full py-4.5 text-base font-medium rounded-2xl shadow-lg text-white ${theme.button}`}
+            className={`w-full py-4 text-base font-medium rounded-2xl shadow-lg text-white ${theme.button}`}
           >
             {loading ? "Processing..." : isLogin ? "Sign In" : "Create Account"}
           </Button>

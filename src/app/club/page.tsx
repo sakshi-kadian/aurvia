@@ -23,14 +23,13 @@ const EventsTab = dynamic(() => import("./tabs/events"));
 const MessageTab = dynamic(() => import("./tabs/message"));
 const AnalyticsTab = dynamic(() => import("./tabs/analytics"));
 
-export default function ClubDashboardPage() {
-  const [activeTab, setActiveTab] = useState<
-    "dashboard" | "members" | "events" | "message" | "analytics"
-  >("dashboard");
+type TabType = "dashboard" | "members" | "events" | "message" | "analytics";
 
+export default function ClubDashboardPage() {
+  const [activeTab, setActiveTab] = useState<TabType>("dashboard");
   const router = useRouter();
 
-  const tabs = [
+  const tabs: { id: TabType; label: string; icon: React.ElementType }[] = [
     { id: "dashboard", label: "Dashboard", icon: Home },
     { id: "members", label: "Members", icon: Users },
     { id: "events", label: "Events", icon: Calendar },
@@ -84,7 +83,7 @@ export default function ClubDashboardPage() {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`cursor-pointer flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-300 min-w-[70px] text-center flex-shrink-0 ${
                   activeTab === tab.id
                     ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white shadow-lg"

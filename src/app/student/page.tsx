@@ -14,14 +14,17 @@ const EventsTab = dynamic(() => import("./tabs/events"));
 const NetworkTab = dynamic(() => import("./tabs/network"));
 const ChatsTab = dynamic(() => import("./tabs/chats"));
 
-export default function StudentDashboardPage() {
-  const [activeTab, setActiveTab] = useState<
-    "dashboard" | "groups" | "events" | "network" | "chats"
-  >("dashboard");
+type TabItem = {
+  id: "dashboard" | "groups" | "events" | "network" | "chats";
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+};
 
+export default function StudentDashboardPage() {
+  const [activeTab, setActiveTab] = useState<TabItem["id"]>("dashboard");
   const router = useRouter();
 
-  const tabs = [
+  const tabs: TabItem[] = [
     { id: "dashboard", label: "Dashboard", icon: Home },
     { id: "groups", label: "Groups", icon: Users },
     { id: "events", label: "Events", icon: Calendar },
@@ -60,15 +63,10 @@ export default function StudentDashboardPage() {
       {/* Top Navigation */}
       <nav className="bg-white/90 backdrop-blur-lg border-b border-amber-200/40 shadow-lg">
         <div className="container mx-auto flex flex-wrap items-center justify-between px-4 py-3 md:px-6">
-          
           {/* Logo */}
           <div className="flex flex-col justify-center cursor-pointer min-w-0">
-            <h1 className="text-2xl md:text-3xl font-bold text-orange-400 leading-none">
-              Aurvia
-            </h1>
-            <p className="text-sm md:text-xs text-blue-600 font-medium">
-              Club Portal
-            </p>
+            <h1 className="text-2xl md:text-3xl font-bold text-orange-400 leading-none">Aurvia</h1>
+            <p className="text-sm md:text-xs text-blue-600 font-medium">Club Portal</p>
           </div>
 
           {/* Tabs */}
@@ -76,7 +74,7 @@ export default function StudentDashboardPage() {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`cursor-pointer flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-300 min-w-[70px] text-center flex-shrink-0 ${
                   activeTab === tab.id
                     ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 text-white shadow-lg"
@@ -91,7 +89,6 @@ export default function StudentDashboardPage() {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-2 mt-2 md:mt-0 flex-wrap">
-            
             {/* Search */}
             <div className="hidden lg:flex items-center gap-2 bg-white/70 rounded-xl px-3 py-1 border border-amber-200/50 min-w-[180px] flex-1">
               <Search className="w-5 h-5 text-amber-600 flex-shrink-0" />
@@ -149,9 +146,7 @@ export default function StudentDashboardPage() {
       </nav>
 
       {/* Active Tab Content */}
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {renderTabContent()}
-      </main>
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">{renderTabContent()}</main>
     </div>
   );
 }

@@ -5,6 +5,13 @@ import { motion } from "framer-motion";
 import { Users, Globe, Calendar, GraduationCap, Rocket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
+const finalStats = {
+  students: 50000,
+  organizations: 2500,
+  events: 12000,
+  universities: 150,
+};
+
 export default function Platform() {
   const [animatedStats, setAnimatedStats] = useState({
     students: 0,
@@ -12,13 +19,6 @@ export default function Platform() {
     events: 0,
     universities: 0,
   });
-
-  const finalStats = {
-    students: 50000,
-    organizations: 2500,
-    events: 12000,
-    universities: 150,
-  };
 
   useEffect(() => {
     const duration = 2000;
@@ -140,3 +140,4 @@ export default function Platform() {
     </section>
   );
 }
+

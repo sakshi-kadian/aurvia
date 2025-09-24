@@ -180,7 +180,7 @@ export default function AnalyticsTab() {
         <div>
           <h2 className="text-4xl font-bold text-purple-900">Analytics View</h2>
           <p className="text-purple-600 italic mt-2">
-            Data-driven insights for your club's success!
+            Data-driven insights for club excellence!
           </p>
         </div>
         <div className="flex gap-3">
@@ -491,3 +491,4 @@ export default function AnalyticsTab() {
     </div>
   );
 }
+

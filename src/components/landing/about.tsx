@@ -51,9 +51,9 @@ export default function About() {
             <div className="bg-gradient-to-br from-amber-50/90 to-orange-50/90 backdrop-blur-sm border border-orange-200 rounded-3xl p-8 shadow-xl">
               <Quote className="w-10 h-10 text-orange-600 mb-6" />
               <p className="text-lg text-slate-800 leading-relaxed italic mb-6 font-serif">
-                "College should be about more than grades. It should be about finding your people,
+                College should be about more than grades. It should be about finding your people,
                 discovering your passions, and building relationships that truly shape your future.
-                That's the journey Aurvia is here to create."
+                That's the journey Aurvia is here to create.
               </p>
 
               <div className="pt-6 border-t border-orange-200/60">
@@ -71,3 +71,4 @@ export default function About() {
     </section>
   );
 }
+

@@ -21,15 +21,48 @@ import {
   Award,
   UserCheck,
   UserX,
-  MessageCircle
+  MessageCircle,
 } from "lucide-react";
 
-export default function Members() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedRole, setSelectedRole] = useState("all");
-  const [selectedYear, setSelectedYear] = useState("all");
+type ActiveMember = {
+  id: number;
+  name: string;
+  email: string;
+  avatar: string;
+  role: string;
+  major: string;
+  year: string;
+  joinDate: string;
+  lastActive: string;
+  eventsAttended: number;
+  contributionScore: number;
+  badges: string[];
+  phone: string;
+  location: string;
+  bio: string;
+  skills: string[];
+  projects: number;
+  gpa: number;
+};
 
-  const activeMembers = [
+type PendingMember = {
+  id: number;
+  name: string;
+  email: string;
+  avatar: string;
+  major: string;
+  year: string;
+  appliedDate: string;
+  motivation: string;
+  experience: string;
+};
+
+export default function Members() {
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [selectedRole, setSelectedRole] = useState<"all" | "leadership" | "member">("all");
+  const [selectedYear, setSelectedYear] = useState<string>("all");
+
+  const activeMembers: ActiveMember[] = [
     {
       id: 1,
       name: "Sarah Chen",
@@ -48,7 +81,7 @@ export default function Members() {
       bio: "Passionate about AI ethics and building inclusive tech communities.",
       skills: ["Leadership", "Python", "Machine Learning", "Public Speaking"],
       projects: 8,
-      gpa: 3.81
+      gpa: 3.81,
     },
     {
       id: 2,
@@ -68,7 +101,7 @@ export default function Members() {
       bio: "Researching computer vision and its applications in healthcare.",
       skills: ["Research", "Computer Vision", "TensorFlow", "Mentoring"],
       projects: 6,
-      gpa: 2.93
+      gpa: 2.93,
     },
     {
       id: 3,
@@ -88,11 +121,11 @@ export default function Members() {
       bio: "Bridging technology and human experience through thoughtful design.",
       skills: ["UI/UX Design", "JavaScript", "User Research", "Prototyping"],
       projects: 12,
-      gpa: 3.31
+      gpa: 3.31,
     },
   ];
 
-  const pendingMembers = [
+  const pendingMembers: PendingMember[] = [
     {
       id: 4,
       name: "Shadow",
@@ -101,8 +134,9 @@ export default function Members() {
       major: "Computer Science",
       year: "Sophomore",
       appliedDate: "2025-03-10",
-      motivation: "I'm passionate about AI research and want to contribute to cutting-edge projects while building meaningful connections with like-minded peers.",
-      experience: "Completed ML internship at tech startup, published research paper on neural networks."
+      motivation:
+        "I'm passionate about AI research and want to contribute to cutting-edge projects while building meaningful connections with like-minded peers.",
+      experience: "Completed ML internship at tech startup, published research paper on neural networks.",
     },
     {
       id: 5,
@@ -112,8 +146,9 @@ export default function Members() {
       major: "Software Engineering",
       year: "Junior",
       appliedDate: "2025-03-12",
-      motivation: "Looking to collaborate on innovative projects and share my passion for clean code and software architecture with the community.",
-      experience: "Software engineering intern at Fortune 500 company, team lead for university capstone project."
+      motivation:
+        "Looking to collaborate on innovative projects and share my passion for clean code and software architecture with the community.",
+      experience: "Software engineering intern at Fortune 500 company, team lead for university capstone project.",
     },
     {
       id: 6,
@@ -123,17 +158,18 @@ export default function Members() {
       major: "Cybersecurity",
       year: "Freshman",
       appliedDate: "2025-03-14",
-      motivation: "Excited to learn from experienced members and contribute to cybersecurity awareness initiatives while developing my technical skills.",
-      experience: "Cybersecurity competition winner, certified in CompTIA Security+."
-    }
+      motivation:
+        "Excited to learn from experienced members and contribute to cybersecurity awareness initiatives while developing my technical skills.",
+      experience: "Cybersecurity competition winner, certified in CompTIA Security+.",
+    },
   ];
 
-  const filteredActiveMembers = activeMembers.filter(member => {
+  const filteredActiveMembers = activeMembers.filter((member) => {
     const matchesSearch =
       member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       member.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
       member.major.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      member.skills.some(skill => skill.toLowerCase().includes(searchQuery.toLowerCase()));
+      member.skills.some((skill) => skill.toLowerCase().includes(searchQuery.toLowerCase()));
 
     const matchesRole =
       selectedRole === "all" ||
@@ -145,7 +181,7 @@ export default function Members() {
     return matchesSearch && matchesRole && matchesYear;
   });
 
-  const filteredPendingMembers = pendingMembers.filter(member => {
+  const filteredPendingMembers = pendingMembers.filter((member) => {
     const matchesSearch =
       member.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       member.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -158,15 +194,20 @@ export default function Members() {
 
   const getRoleColor = (role: string) => {
     const colors: Record<string, string> = {
-      "President": "bg-purple-100 text-purple-700 border-purple-200",
+      President: "bg-purple-100 text-purple-700 border-purple-200",
       "Vice President": "bg-violet-100 text-violet-700 border-violet-200",
-      "Secretary": "bg-violet-100 text-violet-700 border-violet-200",
-      "Member": "bg-blue-100 text-blue-700 border-blue-200"
+      Secretary: "bg-violet-100 text-violet-700 border-violet-200",
+      Member: "bg-blue-100 text-blue-700 border-blue-200",
     };
     return colors[role] || "bg-gray-100 text-gray-700 border-gray-200";
   };
 
-  const getInitials = (name: string) => name.split(' ').map(n => n[0]).join('').toUpperCase();
+  const getInitials = (name: string) =>
+    name
+      .split(" ")
+      .map((n) => n[0])
+      .join("")
+      .toUpperCase();
 
   return (
     <div className="space-y-8 p-6">
@@ -174,9 +215,7 @@ export default function Members() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 className="text-4xl font-bold text-purple-900">Member Management</h2>
-          <p className="text-purple-600 italic mt-2">
-            Manage your community!
-          </p>
+          <p className="text-purple-600 italic mt-2">Manage your community!</p>
         </div>
         <div className="flex gap-3">
           <Button className="cursor-pointer bg-gradient-to-r from-purple-500 to-violet-500 hover:from-purple-600 hover:to-violet-600 text-white px-5 py-2 rounded-xl">
@@ -191,10 +230,16 @@ export default function Members() {
       {/* Tabs */}
       <Tabs defaultValue="active" className="space-y-6">
         <TabsList className="grid w-full grid-cols-2 lg:w-auto lg:grid-cols-2 justify-center">
-          <TabsTrigger value="active" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white cursor-pointer">
+          <TabsTrigger
+            value="active"
+            className="data-[state=active]:bg-purple-600 data-[state=active]:text-white cursor-pointer"
+          >
             <Users className="w-4 h-4 mr-2" /> Active Members
           </TabsTrigger>
-          <TabsTrigger value="pending" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white cursor-pointer">
+          <TabsTrigger
+            value="pending"
+            className="data-[state=active]:bg-purple-600 data-[state=active]:text-white cursor-pointer"
+          >
             <Clock className="w-4 h-4 mr-2" /> Pending ({pendingMembers.length})
           </TabsTrigger>
         </TabsList>
@@ -202,8 +247,11 @@ export default function Members() {
         {/* Active Members */}
         <TabsContent value="active" className="space-y-6">
           <div className="grid gap-6">
-            {filteredActiveMembers.map(member => (
-              <Card key={member.id} className="border-0 shadow-lg bg-white/90 backdrop-blur-sm hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl overflow-hidden">
+            {filteredActiveMembers.map((member) => (
+              <Card
+                key={member.id}
+                className="border-0 shadow-lg bg-white/90 backdrop-blur-sm hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl overflow-hidden"
+              >
                 <CardContent className="p-6">
                   <div className="flex items-start gap-6">
                     <Avatar className="w-16 h-16">
@@ -221,13 +269,21 @@ export default function Members() {
                             <h3 className="text-xl font-bold text-gray-900 group-hover:text-purple-600 transition-colors">
                               {member.name}
                             </h3>
-                            <Badge className={`${getRoleColor(member.role)} text-xs border`}>{member.role}</Badge>
+                            <Badge className={`${getRoleColor(member.role)} text-xs border`}>
+                              {member.role}
+                            </Badge>
                           </div>
 
                           <div className="flex items-center gap-4 text-sm text-gray-600 mb-2">
-                            <span className="flex items-center gap-1"><Mail className="w-4 h-4" /> {member.email}</span>
-                            <span className="flex items-center gap-1"><BookOpen className="w-4 h-4" /> {member.major}</span>
-                            <span className="flex items-center gap-1"><GraduationCap className="w-4 h-4" /> {member.year}</span>
+                            <span className="flex items-center gap-1">
+                              <Mail className="w-4 h-4" /> {member.email}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <BookOpen className="w-4 h-4" /> {member.major}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <GraduationCap className="w-4 h-4" /> {member.year}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -260,7 +316,11 @@ export default function Members() {
                         <h4 className="text-sm font-medium text-gray-900 mb-2">Skills</h4>
                         <div className="flex flex-wrap gap-2">
                           {member.skills.map((skill, idx) => (
-                            <Badge key={idx} variant="outline" className="text-xs text-purple-600 border-purple-200 hover:bg-purple-50 cursor-pointer">
+                            <Badge
+                              key={idx}
+                              variant="outline"
+                              className="text-xs text-purple-600 border-purple-200 hover:bg-purple-50 cursor-pointer"
+                            >
                               {skill}
                             </Badge>
                           ))}
@@ -281,10 +341,18 @@ export default function Members() {
 
                       {/* Additional Info */}
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4 text-sm text-gray-600">
-                        <div className="flex items-center gap-2"><MapPin className="w-4 h-4" /> <span>{member.location}</span></div>
-                        <div className="flex items-center gap-2"><Phone className="w-4 h-4" /> <span>{member.phone}</span></div>
-                        <div className="flex items-center gap-2"><Calendar className="w-4 h-4" /> <span>Joined {new Date(member.joinDate).toLocaleDateString()}</span></div>
-                        <div className="flex items-center gap-2"><Eye className="w-4 h-4" /> <span>Last Active {member.lastActive}</span></div>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-4 h-4" /> <span>{member.location}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Phone className="w-4 h-4" /> <span>{member.phone}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4" /> <span>Joined {new Date(member.joinDate).toLocaleDateString()}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Eye className="w-4 h-4" /> <span>Last Active {member.lastActive}</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -297,8 +365,11 @@ export default function Members() {
         {/* Pending Members */}
         <TabsContent value="pending" className="space-y-6">
           <div className="grid gap-6">
-            {filteredPendingMembers.map(applicant => (
-              <Card key={applicant.id} className="border-0 shadow-lg bg-white/90 backdrop-blur-sm hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl overflow-hidden border-l-4 border-l-yellow-400">
+            {filteredPendingMembers.map((applicant) => (
+              <Card
+                key={applicant.id}
+                className="border-0 shadow-lg bg-white/90 backdrop-blur-sm hover:shadow-xl transition-all duration-300 cursor-pointer group rounded-2xl overflow-hidden border-l-4 border-l-yellow-400"
+              >
                 <CardContent className="p-6">
                   <div className="flex items-start gap-6">
                     <Avatar className="w-16 h-16 flex-shrink-0">
@@ -348,14 +419,26 @@ export default function Members() {
                           <Button size="sm" className="bg-green-500 hover:bg-green-600 cursor-pointer">
                             <UserCheck className="w-4 h-4 mr-1" /> Accept
                           </Button>
-                          <Button size="sm" variant="outline" className="border-red-200 text-red-600 hover:bg-red-50 cursor-pointer">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-red-200 text-red-600 hover:bg-red-50 cursor-pointer"
+                          >
                             <UserX className="w-4 h-4 mr-1" /> Decline
                           </Button>
-                          <Button size="sm" variant="outline" className="hover:bg-purple-50 hover:border-purple-200 cursor-pointer">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="hover:bg-purple-50 hover:border-purple-200 cursor-pointer"
+                          >
                             <MessageCircle className="w-4 h-4 mr-1" /> Interview
                           </Button>
                         </div>
-                        <Button size="sm" variant="outline" className="hover:bg-purple-50 hover:border-purple-200 cursor-pointer">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="hover:bg-purple-50 hover:border-purple-200 cursor-pointer"
+                        >
                           <Eye className="w-4 h-4 mr-1" /> Full Profile
                         </Button>
                       </div>
@@ -384,3 +467,4 @@ export default function Members() {
     </div>
   );
 }
+

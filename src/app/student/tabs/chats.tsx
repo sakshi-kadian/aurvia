@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ChangeEvent, KeyboardEvent } from "react";
 import {
   User,
   Users,
@@ -90,7 +90,13 @@ const ChatAvatar = ({ chat }: { chat: Chat }) => (
   </div>
 );
 
-const ChatItem = ({ chat, onClick }: { chat: Chat; onClick: () => void }) => (
+const ChatItem = ({
+  chat,
+  onClick,
+}: {
+  chat: Chat;
+  onClick: () => void;
+}) => (
   <Card
     onClick={onClick}
     className="cursor-pointer hover:shadow-md transition-shadow duration-200 border border-gray-100"
@@ -122,13 +128,33 @@ const ChatItem = ({ chat, onClick }: { chat: Chat; onClick: () => void }) => (
   </Card>
 );
 
-const ChatView = ({ chat, onBack }: { chat: Chat; onBack: () => void }) => {
-  const [messageText, setMessageText] = useState("");
+interface Message {
+  id: number;
+  text: string;
+  isOwn: boolean;
+  timestamp: string;
+}
 
-  const messages = [
+const ChatView = ({ chat, onBack }: { chat: Chat; onBack: () => void }) => {
+  const [messageText, setMessageText] = useState<string>("");
+
+  const messages: Message[] = [
     { id: 1, text: chat.lastMessage, isOwn: false, timestamp: chat.timestamp },
     { id: 2, text: "Thanks! I'll check it out.", isOwn: true, timestamp: "Just now" },
   ];
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setMessageText(e.target.value);
+  };
+
+  const handleSend = () => {
+    if (messageText.trim() === "") return;
+    setMessageText("");
+  };
+
+  const handleKeyPress = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") handleSend();
+  };
 
   return (
     <div className="rounded-2xl shadow-xl h-[500px] md:h-[600px] flex flex-col">
@@ -181,9 +207,7 @@ const ChatView = ({ chat, onBack }: { chat: Chat; onBack: () => void }) => {
           >
             <div
               className={`max-w-xs rounded-2xl px-4 py-2 ${
-                message.isOwn
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-100 text-gray-800"
+                message.isOwn ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-800"
               }`}
             >
               <p>{message.text}</p>
@@ -197,13 +221,13 @@ const ChatView = ({ chat, onBack }: { chat: Chat; onBack: () => void }) => {
         <div className="flex items-center space-x-3">
           <Input
             value={messageText}
-            onChange={(e) => setMessageText(e.target.value)}
+            onChange={handleInputChange}
             placeholder={`Message ${chat.name}...`}
             className="flex-1"
-            onKeyPress={(e) => e.key === "Enter" && setMessageText("")}
+            onKeyPress={handleKeyPress}
           />
           <button
-            onClick={() => setMessageText("")}
+            onClick={handleSend}
             className="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded cursor-pointer"
           >
             <Send className="w-4 h-4" />
@@ -253,7 +277,7 @@ export default function ChatsTab() {
           ].map(({ key, label, icon: Icon }) => (
             <button
               key={key}
-              onClick={() => setActiveTab(key as any)}
+              onClick={() => setActiveTab(key as "all" | "personal" | "group")}
               className={`flex-1 flex items-center justify-center space-x-2 px-4 py-2 rounded-lg transition-colors duration-200 cursor-pointer ${
                 activeTab === key
                   ? "bg-blue-500 text-white"

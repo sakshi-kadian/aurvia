@@ -181,3 +181,4 @@ export function AuthPage({ onRoleSelect, onBack }: AuthPageProps) {
     </div>
   );
 }
+
